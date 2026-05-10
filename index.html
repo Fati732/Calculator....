@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+/* CALCULATOR BOX */
+.calculator{
+  width:340px;
+  border-radius:20px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  overflow:hidden;
+}
+
+/* 🔥 HEADER */
+.header{
+  height:45px;
+  background: rgba(0,0,0,0.6);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+}
+
+/* sliding heading text */
+.header h2{
+  position:absolute;
+  white-space:nowrap;
+  color:#00f2fe;
+  font-size:14px;
+  font-weight:bold;
+  animation: slide 7s linear infinite;
+}
+
+/* animation */
+@keyframes slide{
+  0%{
+    transform: translateX(100%);
+  }
+  100%{
+    transform: translateX(-100%);
+  }
+}
+
+/* DISPLAY */
+#display{
+  width:100%;
+  height:60px;
+  font-size:26px;
+  text-align:right;
+  padding:10px;
+  border:none;
+  outline:none;
+  background: rgba(0,0,0,0.4);
+  color:white;
+}
+
+/* BUTTON AREA */
+.buttons{
+  padding:15px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+/* BUTTONS */
+button{
+  padding:18px;
+  font-size:18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  background: rgba(255,255,255,0.15);
+  color:white;
+  transition:0.2s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  background: rgba(255,255,255,0.3);
+}
+
+/* special buttons */
+.operator{
+  background:#ff9f43;
+}
+
+.equal{
+  background:#1dd1a1;
+}
+
+.clear{
+  background:#ee5253;
+  grid-column:span 4;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+  <!-- 🔥 HEADER (SLIDING HEADING) -->
+  <div class="header">
+    <h2>🔥 Professional Calculator • Modern UI • Clean Design • Fast Performance 🔥</h2>
+  </div>
+
+  <!-- DISPLAY -->
+  <input type="text" id="display" disabled>
+
+  <!-- BUTTONS -->
+  <div class="buttons">
+
+    <button onclick="press('7')">7</button>
+    <button onclick="press('8')">8</button>
+    <button onclick="press('9')">9</button>
+    <button class="operator" onclick="press('/')">/</button>
+
+    <button onclick="press('4')">4</button>
+    <button onclick="press('5')">5</button>
+    <button onclick="press('6')">6</button>
+    <button class="operator" onclick="press('*')">×</button>
+
+    <button onclick="press('1')">1</button>
+    <button onclick="press('2')">2</button>
+    <button onclick="press('3')">3</button>
+    <button class="operator" onclick="press('-')">-</button>
+
+    <button onclick="press('0')">0</button>
+    <button onclick="press('.')">.</button>
+    <button class="equal" onclick="calculate()">=</button>
+    <button class="operator" onclick="press('+')">+</button>
+
+    <button class="clear" onclick="clearDisplay()">CLEAR</button>
+
+  </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function press(val){
+  display.value += val;
+}
+
+function calculate(){
+  try{
+    display.value = eval(display.value);
+  }catch{
+    display.value = "Error";
+  }
+}
+
+function clearDisplay(){
+  display.value = "";
+}
+</script>
+
+</body>
+</html>
